@@ -57,23 +57,4 @@ function updatePage(){
 let pending=false;
 function schedulePage(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;updatePage();});}
 window.addEventListener('scroll',schedulePage,{passive:true});window.addEventListener('resize',schedulePage);
-updatePage();const field=document.querySelector('.orbs');
-const balls=Array.from(field.children,(el,i)=>({el,x:.09+(i%3)*.36,y:.1+Math.floor(i/3)*.53,vx:Math.cos(i+1)*32,vy:Math.sin(i+2)*24}));
-let ballFrame=0,oldTime=0;
-function drawBalls(time){
-  const w=field.clientWidth,h=field.clientHeight,d=balls[0].el.offsetWidth;
-  const dt=Math.min(.04,(time-oldTime)/1000);oldTime=time;
-  for(const b of balls){
-    b.x+=b.vx*dt/w;b.y+=b.vy*dt/h;
-    if(b.x<=0||b.x>1-d/w){b.vx*=-1;b.x=Math.max(0,Math.min(1-d/w,b.x));}
-    if(b.y<=0||b.y>1-d/h){b.vy*=-1;b.y=Math.max(0,Math.min(1-d/h,b.y));}
-    b.el.style.transform='translate('+b.x*w+'px,'+b.y*h+'px)';
-  }
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)ballFrame=requestAnimationFrame(drawBalls);
-}
-field.addEventListener('pointermove',e=>{
-  const rect=field.getBoundingClientRect();
-  for(const b of balls){const dx=b.x*rect.width+b.el.offsetWidth/2-(e.clientX-rect.left),dy=b.y*rect.height+b.el.offsetWidth/2-(e.clientY-rect.top);
-    const distance=Math.hypot(dx,dy);if(distance>0&&distance<100){b.vx=55*dx/distance;b.vy=55*dy/distance;}}
-});
-new IntersectionObserver(([entry])=>{cancelAnimationFrame(ballFrame);if(entry.isIntersecting){oldTime=performance.now();drawBalls(oldTime);}}).observe(field);
+updatePage();
