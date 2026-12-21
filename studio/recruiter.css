@@ -1,0 +1,29 @@
+
+/* Hiring-focused layout. Keep the portrait composition and make the work reachable on the first screen. */
+.recruiter-opening{height:auto;min-height:0;background:#0c1623}
+.recruiter-opening .stage{height:auto;min-height:0;position:relative;top:auto;overflow:hidden}
+.stage .stage-copy.hero-layout{position:relative;inset:auto;min-height:0;height:auto;opacity:1;pointer-events:auto;grid-template-columns:minmax(0,1.06fr) minmax(168px,.88fr) minmax(0,1fr);padding:clamp(34px,6vw,83px) 0;align-items:center;gap:clamp(18px,3.4vw,54px)}
+.recruiter-opening .stage-light{background:radial-gradient(ellipse at 52% 46%,#1d3546,transparent 57%),linear-gradient(130deg,#0a111c,#122333 65%,#101522)}
+.recruiter-opening .stage-light::after{opacity:.55}
+.hero-layout .stage-name h1{font-size:clamp(33px,4.8vw,72px);line-height:.95}
+.recruiter-opening .hero-portrait img{width:100%;height:auto;max-height:540px;max-width:316px;object-fit:contain}
+.recruiter-role-title{font-size:clamp(27px,3.55vw,55px);font-weight:600;line-height:.99;letter-spacing:-.055em;margin:10px 0 13px;color:#f1f5f7}
+.recruiter-opening .hero-focus{font-size:clamp(14px,1.22vw,18px);max-width:35ch;line-height:1.5}
+.recruiter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin:19px 0 12px}
+.recruiter-primary,.recruiter-secondary{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;font-size:13px;font-weight:650;line-height:1.4;border:1px solid #9cf5d799;border-radius:8px}
+.recruiter-primary{color:#102721;background:#aef2de}.recruiter-primary:hover{background:#d0fff0}
+.recruiter-secondary{color:#dff6f0;border-color:#9cf5d755}.recruiter-secondary:hover{border-color:#bbf1e4;background:#173031}
+.recruiter-location{margin:0;color:#b7cbda;font:500 12px/1.35 'Segoe UI',Arial,sans-serif}
+.recruiter-about{padding:clamp(48px,8vw,105px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,6vw,90px);scroll-margin-top:70px;align-items:start}
+.recruiter-kicker{color:#a9e6da;letter-spacing:.12em;margin-bottom:12px}
+.recruiter-about h2{font-size:clamp(38px,5.6vw,74px);line-height:1;letter-spacing:-.06em;margin:0;color:#f2f6f6;font-weight:560}
+.recruiter-about h2 em{color:#c2a7fa}.recruiter-about-intro p{max-width:51ch;color:#c4d3df;margin:17px 0 0}
+.recruiter-focus{border-top:1px solid #c5ddec40;scroll-margin-top:70px}
+.recruiter-focus article{padding:14px 0;display:grid;grid-template-columns:32px 1fr;gap:12px;border-bottom:1px solid #c5ddec2e}
+.recruiter-focus article>span{color:#a9e6da;font:11px/1.8 ui-monospace,monospace}.recruiter-focus h3{margin:0;font-size:clamp(17px,1.8vw,23px)}
+.recruiter-focus p{margin:4px 0 0;color:#c4d3df;font-size:14px}
+.career,.kit-section,.contact{scroll-margin-top:74px}
+@media(max-width:880px){.stage .stage-copy.hero-layout{gap:clamp(10px,2.5vw,24px);grid-template-columns:minmax(0,1fr) minmax(145px,.77fr) minmax(0,1fr)}.recruiter-primary,.recruiter-secondary{padding:8px 10px}}
+@media(max-width:640px){.recruiter-opening .stage:has(.hero-layout){height:auto;min-height:0}.stage .stage-copy.hero-layout{inset:auto;width:min(91%,470px);height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:none;gap:15px;padding:28px 0 36px}.hero-layout .stage-name h1{font-size:clamp(33px,8.5vw,49px);margin-top:6px}.recruiter-opening .hero-portrait img{height:clamp(225px,36svh,355px);width:auto}.recruiter-role-title{font-size:clamp(30px,7.5vw,41px);margin:0 0 7px}.recruiter-role-title br{display:none}.recruiter-opening .hero-focus{margin:0 auto;max-width:32ch}.recruiter-opening .stage-role .overline{display:block;margin-bottom:5px}.recruiter-actions{justify-content:center;margin:12px 0 8px}.recruiter-about{grid-template-columns:1fr}.recruiter-about-intro p{margin-top:10px}}
+@media(max-width:470px){.nav{gap:4px;width:94%;height:56px}.nav .brand img{width:clamp(84px,25vw,132px)}.nav nav{gap:clamp(8px,2vw,14px);font-size:12px}.navcta{font-size:11px;padding:5px 7px;white-space:nowrap}.studio-gallery,.career,.kit-section,.contact,.recruiter-about{scroll-margin-top:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage-name,.stage-role,.hero-portrait img{animation:none!important}}
