@@ -7,3 +7,13 @@
 @media(max-width:620px){.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-tile .pill{font-size:9px;left:7px;bottom:7px}}
 @media(max-width:320px){.studio-grid{grid-template-columns:1fr}}
 .studio-archive{margin-top:48px;color:#cac3db}.studio-archive summary{cursor:pointer}.studio-archive a{display:inline-block;margin:12px 15px 0 0;color:#d0b6ff}
+
+/* Vertical product clips: poster-only tiles until the viewer is opened. */
+.studio-video-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:17px}
+.studio-video-heading h3{margin:0}.studio-video-heading p{margin:0;color:#b8c8d4;font-size:13px}
+.studio-videos{scroll-margin-top:70px}.studio-videos .studio-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio-video-tile .thumb img{aspect-ratio:9/16;object-fit:cover;object-position:center}.studio-video-tile .pill{background:#0a121eea;border:1px solid #e6eeff55}
+.studio-video-tile .pill span{color:#a9e6da;margin-right:4px}.studio-video-type{font:650 10px/1.35 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#a9e6da;padding-top:8px}
+#viewer:has(.studio-video-player){width:min(96vw,455px)}#media .studio-video-player{display:block;width:auto;max-width:100%;height:auto;max-height:76vh;max-height:76dvh;aspect-ratio:9/16;margin:0 auto;object-fit:contain;background:#03070b}
+@media(max-width:760px){.studio-videos .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:340px){.studio-videos .studio-grid{grid-template-columns:1fr}}
