@@ -140,3 +140,15 @@ header{position:sticky;top:0;z-index:8;background:rgba(9,13,22,.94);backdrop-fil
 .stage .stage-role{width:min(100%,340px);text-align:left}
 .stage .scene-panel{left:50%;right:auto;width:min(700px,84%);transform:translate(-50%,-50%)}
 @media(max-width:700px){.stage .stage-copy{inset:0 0 14%;align-content:center;align-items:start;grid-template-columns:1fr;gap:clamp(20px,6vh,56px)}.stage .stage-role{justify-self:start;width:100%;text-align:left}.stage .role-window span{margin-left:0}.stage .scene-panel{top:47%;bottom:auto}.stage-light::after{inset:19% 5%;box-shadow:0 0 0 22px #c2a7fa09,0 0 0 44px #c2a7fa08}}
+
+/* Hero portrait: intro, photography and work statement in three columns. */
+.stage .stage-copy.hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,clamp(180px,24vw,320px)) minmax(0,1fr);gap:clamp(16px,3.2vw,48px);width:min(1250px,90%);align-items:center;padding-bottom:60px}
+.hero-layout .stage-name{padding-left:0}.hero-layout .stage-name h1{font-size:clamp(29px,4.75vw,72px);line-height:.99;letter-spacing:-.064em;text-wrap:balance;margin-top:14px}
+.hero-portrait{max-width:100%;width:100%;margin:0;justify-self:center;isolation:isolate;display:grid;place-items:center}
+.hero-portrait img{display:block;width:auto;height:clamp(330px,55svh,550px);max-width:100%;object-fit:contain;border-radius:clamp(10px,1.6vw,22px);box-shadow:0 24px 65px #03080eb5;animation:stage-in .85s both}
+.stage .hero-layout .stage-role{width:100%;min-width:0;justify-self:start;text-align:left}
+.hero-layout .role-window{min-height:1.95em;font-size:clamp(27px,3.6vw,56px);line-height:1.01;margin-top:13px}
+.hero-focus{color:#c8dcdf;margin-top:10px;max-width:26ch;font-size:clamp(13px,1.25vw,18px);line-height:1.45}
+@media(max-width:830px){.stage .stage-copy.hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,clamp(140px,24vw,205px)) minmax(0,1fr);gap:clamp(11px,2.5vw,22px)}.hero-portrait img{height:auto;width:100%}}
+@media(max-width:640px){.stage:has(.hero-layout){height:clamp(645px,96svh,790px);min-height:645px}.stage .stage-copy.hero-layout{position:absolute;inset:16px 0 55px;width:min(92%,460px);height:auto;grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;align-items:center;align-content:center;padding:0;gap:12px;text-align:center}.hero-layout .stage-name{text-align:center}.hero-layout .stage-name h1{font-size:clamp(30px,8.1vw,48px);margin-top:7px}.hero-portrait img{width:auto;height:clamp(258px,43svh,430px)}.stage .hero-layout .stage-role{justify-self:center;text-align:center}.hero-layout .role-window{min-height:1.95em;font-size:clamp(22px,6vw,37px);margin-top:6px}.hero-layout .role-window span{max-width:none;margin:0 auto}.hero-focus{max-width:none;margin:5px auto 0;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.hero-portrait img{animation:none}}
