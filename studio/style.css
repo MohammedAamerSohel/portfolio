@@ -132,3 +132,11 @@ header{position:sticky;top:0;z-index:8;background:rgba(9,13,22,.94);backdrop-fil
 
 .intro-slate{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.intro-slate{display:none!important}}
+
+/* Typographic studio intro; original character assets remain archived. */
+.stage-light{background:radial-gradient(ellipse at 22% 78%,#14323b,transparent 59%),radial-gradient(ellipse at 82% 20%,#2d2045,transparent 56%),#0b101b}
+.stage-light::after{content:"";position:absolute;inset:12% 9%;border:1px solid #c2a7fa25;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 0 36px #c2a7fa09,0 0 0 72px #c2a7fa08}
+.stage .stage-copy{width:min(1120px,89%);gap:clamp(20px,7vw,100px)}
+.stage .stage-role{width:min(100%,340px);text-align:left}
+.stage .scene-panel{left:50%;right:auto;width:min(700px,84%);transform:translate(-50%,-50%)}
+@media(max-width:700px){.stage .stage-copy{inset:0 0 14%;align-content:center;align-items:start;grid-template-columns:1fr;gap:clamp(20px,6vh,56px)}.stage .stage-role{justify-self:start;width:100%;text-align:left}.stage .role-window span{margin-left:0}.stage .scene-panel{top:47%;bottom:auto}.stage-light::after{inset:19% 5%;box-shadow:0 0 0 22px #c2a7fa09,0 0 0 44px #c2a7fa08}}

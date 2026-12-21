@@ -1,26 +1,15 @@
 const viewer = document.querySelector('#viewer');
 const media = document.querySelector('#media');
-const titles = { ember: 'Ember · Fragrance film', cobalt: 'Cobalt · Virtual model editorial', citrus: 'Citrus · Campaign still' };
-document.querySelectorAll('[data-film]').forEach(button => {
-  button.addEventListener('click', () => {
-    const key = button.dataset.film;
-    document.querySelector('#dialog-title').textContent = titles[key];
-    const isStill = key === 'citrus';
-    const item = document.createElement(isStill ? 'img' : 'video');
-    if (isStill) {
-      item.alt = 'Tangerine beverage campaign with blood orange slices';
-      item.src = 'assets/citrus.jpg';
-    } else {
-      item.controls = true;
-      item.playsInline = true;
-      item.poster = 'assets/' + key + '.jpg';
-      item.src = 'assets/' + key + '.mp4';
-    }
-    media.replaceChildren(item);
-    viewer.showModal();
-    if (!isStill) item.play().catch(() => {});
-  });
-});
+for (const link of document.querySelectorAll('.studio-preview')) {
+ link.addEventListener('click', event => {
+  if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const item = document.createElement('img');
+  item.src = link.href; item.alt = link.dataset.alt;
+  document.querySelector('#dialog-title').textContent = link.dataset.title;
+  media.replaceChildren(item); viewer.showModal();
+ });
+}
 document.querySelector('#close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
 viewer.addEventListener('close', () => { media.replaceChildren(); });
@@ -30,10 +19,8 @@ const roles = ['AI content creator', 'AI filmmaker', 'Social strategist'];
 let visible = true;
 let roleIndex = 0;
 let timer;
-const face = createFaceAnimation(stage);
 function updateMotion() {
   clearInterval(timer);
-  face.setActive(visible && !document.hidden);
   stage.classList.toggle('motion-paused', !visible || document.hidden);
   if (!visible || document.hidden) {
 
@@ -55,31 +42,18 @@ const intro=stage.querySelector('.stage-copy'), about=stage.querySelector('.scen
 const cue=stage.querySelector('.stage-work');
 const clamp01=x=>Math.max(0,Math.min(1,x));
 const ramp=(p,a,b)=>{const t=clamp01((p-a)/(b-a));return t*t*(3-2*t);};
-const reel=document.querySelector('.work-reel'), pinned=reel.querySelector('.pinned-work'), track=reel.querySelector('.project-track');
-const controls=Array.from(reel.querySelectorAll('[data-project]'));
 function scrollDistance(section,child){return Math.max(1,section.offsetHeight-child.offsetHeight);}
 function updatePage(){
   const p=clamp01(-opening.getBoundingClientRect().top/scrollDistance(opening,stage));
   const turn=ramp(p,.04,.29),wide=ramp(p,.46,.70);
   const aboutFade=turn*(1-ramp(p,.46,.60));
-  stage.dataset.progress=String(turn);stage.dataset.wide=String(wide);
-  stage.dispatchEvent(new Event('scenechange'));
   stage.style.setProperty('--turn',String(turn));stage.style.setProperty('--wide',String(wide));
   stage.style.setProperty('--intro-opacity',String(1-ramp(p,.04,.19)));
   stage.style.setProperty('--about-opacity',String(aboutFade));stage.style.setProperty('--services-opacity',String(wide));
   intro.inert=p>.18;about.inert=aboutFade<.5;services.inert=wide<.5;
   cue.href=p<.19?'#about':p<.62?'#services':'#career';
   cue.textContent=p<.19?'Scroll to About me':p<.62?'What I do':'Career & experience';
-  const w=clamp01(-reel.getBoundingClientRect().top/scrollDistance(reel,pinned));
-  const cards=track.children;
-  const travel=cards[cards.length-1].offsetLeft-cards[0].offsetLeft;
-  track.style.transform='translate3d('+(-travel*w)+'px,0,0)';
-  controls.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Math.round(w*(cards.length-1)))));
 }
-controls.forEach((el,i)=>el.addEventListener('click',()=>{
-  const top=window.scrollY+reel.getBoundingClientRect().top+scrollDistance(reel,pinned)*i/(controls.length-1);
-  window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-}));
 let pending=false;
 function schedulePage(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;updatePage();});}
 window.addEventListener('scroll',schedulePage,{passive:true});window.addEventListener('resize',schedulePage);
